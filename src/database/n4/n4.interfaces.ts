@@ -121,6 +121,7 @@ export interface AppointmentResult {
     GateGkey?: number | null;
     Cliente?: string;
     Contenedor?: string;
+    Posicion?: string | null;
     Tecnologia?: string;
     Producto?: string;
     Nave?: string;

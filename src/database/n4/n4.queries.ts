@@ -854,6 +854,7 @@ export const N4Queries = {
         appt.vessel_visit_gkey AS VesselVisitGkey,
         shi.name AS Cliente,
         unit.id AS Contenedor,
+        fcy.last_pos_locid AS Posicion,
         gat.flex_string24 AS Tecnologia,
         'N.E.' AS Producto,
         'N.E.' AS Nave,
@@ -886,6 +887,7 @@ export const N4Queries = {
         END AS HasEir
     FROM road_truck_transactions gat
     LEFT JOIN inv_unit unit ON unit.gkey = gat.unit_gkey
+    LEFT JOIN inv_unit_fcy_visit fcy ON fcy.gkey = unit.active_ufv
     LEFT JOIN ref_bizunit_scoped unit_line ON unit_line.gkey = unit.line_op
     LEFT JOIN road_gate_appointment appt ON appt.id = gat.appointment_nbr
     LEFT JOIN ref_bizunit_scoped shi ON shi.gkey = appt.shipper_gkey

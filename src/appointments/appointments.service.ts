@@ -846,6 +846,7 @@ export class AppointmentsService {
       tecnologia: r.Tecnologia ?? 'N.E.',
       producto: orderInfo.producto,
       contenedor: r.Contenedor ?? 'N.E.',
+      posicion: r.Posicion ?? null,
       nave: vesselName,
       carreta: r.Carreta ?? '',
       chassis: r.Chassis ?? r.Carreta ?? '',

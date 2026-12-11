@@ -40,6 +40,17 @@ describe.each(['in-progress', 'pending'])('%s appointment booking line', (kind) 
     expect((await fetchAppointments()).data[0].linea).toBe('BOOKING-LINE');
   });
 
+  if (kind === 'in-progress') {
+    it.each(['YARD-A-01', '', null, undefined])('preserves the last position location string (%s)', async (Posicion) => {
+      const { fetchAppointments, n4, redis } = setup();
+      n4.getAppointmentsInProgress.mockResolvedValue([{ OrderGkey: 12, VesselVisitGkey: 34, Posicion }]);
+      const result = await fetchAppointments();
+      expect(result.data).toHaveLength(1);
+      expect(result.data[0].posicion).toBe(Posicion ?? null);
+      expect(redis.setJson).toHaveBeenCalledWith(CACHE_KEYS.appointmentsInProgress, result);
+    });
+  }
+
   it('uses the unit operator for a return without a booking', async () => {
     const { fetchAppointments, n4 } = setup();
     const rows = [{ Tipo: 'Devolución', UnitLineId: ' MSC ', OrderGkey: null }];

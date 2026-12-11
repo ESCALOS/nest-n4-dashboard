@@ -40,6 +40,7 @@ export class AppointmentInProgressDto {
   tecnologia: string;
   producto: string;
   contenedor: string;
+  posicion?: string | null;
   nave: string;
   carreta: string;
   chassis: string;
