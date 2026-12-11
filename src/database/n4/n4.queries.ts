@@ -854,7 +854,7 @@ export const N4Queries = {
         appt.vessel_visit_gkey AS VesselVisitGkey,
         shi.name AS Cliente,
         unit.id AS Contenedor,
-        fcy.last_pos_locid AS Posicion,
+        COALESCE(fcy.last_pos_slot, fcy.last_pos_locid) AS Posicion,
         gat.flex_string24 AS Tecnologia,
         'N.E.' AS Producto,
         'N.E.' AS Nave,
